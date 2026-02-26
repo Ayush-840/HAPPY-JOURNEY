@@ -1,0 +1,582 @@
+/* ==========================================
+   BASIC SETUP & THEME COLORS
+   These are our main "variables" - we set colors here so 
+   we can easily change them later across the whole site.
+   ========================================== */
+:root {
+    --bg-dark: #0a0a0f;
+    /* Very dark blue/black background */
+    --bg-card: rgba(255, 255, 255, 0.03);
+    /* Slightly see-through white for boxes */
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
+    /* Brighter white when you hover over boxes */
+
+    --text-primary: #ffffff;
+    /* Bright white for important text */
+    --text-secondary: #a1a1aa;
+    /* Gray color for less important text */
+
+    --accent-1: #8b5cf6;
+    /* Vibrant violet/purple */
+    --accent-2: #06b6d4;
+    /* Vibrant cyan/blue */
+
+    /* A mix of our violet and cyan colors for cool effects */
+    --accent-gradient: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+
+    --border-color: rgba(255, 255, 255, 0.1);
+    /* Very faint white line for borders */
+}
+
+/* 
+   RESET DEFAULT SPACING
+   Browsers add default margins to elements. We remove them here
+   so we have full control over the layout.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Ensures borders/padding don't make boxes larger than we set them */
+}
+
+/* 
+   THE BODY OF THE PAGE
+   The main container holding everything.
+*/
+body {
+    font-family: 'Outfit', sans-serif;
+    /* Our modern font */
+    background-color: var(--bg-dark);
+    /* Dark background */
+    color: var(--text-primary);
+    /* White text */
+    overflow-x: hidden;
+    /* Prevents accidental side-to-side scrolling */
+    line-height: 1.6;
+    /* Makes text easier to read by spacing out lines */
+}
+
+/* Makes the page scroll smoothly when clicking a menu link */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   COMMON STYLES (Used in multiple places)
+   ========================================== */
+
+/* This takes our gradient color mix and applies it to text! */
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Huge titles used at the start of sections */
+.section-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    /* Very thick text */
+    margin-bottom: 3.5rem;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+/* The main colorful button */
+.btn-primary {
+    background: var(--accent-gradient);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    /* Makes the edges perfectly round like a pill */
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Smooth animation when clicked/hovered */
+}
+
+/* What happens when you put your mouse over the primary button */
+.btn-primary:hover {
+    transform: translateY(-3px);
+    /* Move up slightly */
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+    /* Add a glowing shadow underneath */
+}
+
+/* The secondary, outlined button */
+.btn-secondary {
+    background: transparent;
+    /* No background color */
+    color: white;
+    border: 1px solid var(--border-color);
+    /* Just a faint white border */
+    padding: 0.75rem 1.75rem;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+/* What happens when you put your mouse over the secondary button */
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    /* Make the background slightly visible */
+    border-color: var(--text-secondary);
+    /* Make the border brighter */
+}
+
+/* A modifier class to make any button bigger */
+.btn-large {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================
+   NAVIGATION BAR (Top Menu)
+   ========================================== */
+.navbar {
+    position: fixed;
+    /* Keep it always at the top of the screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1.5rem 6%;
+    display: flex;
+    justify-content: space-between;
+    /* Put logo on left, links on right */
+    align-items: center;
+    z-index: 1000;
+    /* Ensure it stays on top of all other elements */
+    transition: background 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+}
+
+/* When the user scrolls down, we add this class via JavaScript
+   to make the background dark and slightly blurry (glass effect) */
+.navbar.scrolled {
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 1rem 6%;
+    /* Make it slightly thinner */
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* The little emoji in the logo */
+.sparkle {
+    font-size: 1.25rem;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    /* Gray link text */
+    text-decoration: none;
+    margin-left: 2.5rem;
+    /* Space between links */
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+/* Make link white when hovered */
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+/* Special rule so the primary CTA button in the nav stays white */
+.nav-links .btn-primary {
+    color: white;
+    margin-left: 2.5rem;
+}
+
+
+/* ==========================================
+   HERO SECTION (The Top Welcome Area)
+   ========================================== */
+.hero {
+    min-height: 100vh;
+    /* Make it take up the full screen height */
+    display: flex;
+    align-items: center;
+    /* Vertically center content */
+    justify-content: center;
+    /* Horizontally center content */
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+}
+
+.hero-content {
+    max-width: 850px;
+    z-index: 10;
+    /* An animation that fades the text in and slides it up slightly when the page loads */
+    animation: fadeUp 1s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+/* The actual instructions for the fadeUp animation */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 5rem;
+    /* Massive font size */
+    font-weight: 800;
+    line-height: 1.05;
+    /* Squeeze lines closed together */
+    margin-bottom: 1.5rem;
+    letter-spacing: -1.5px;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+    /* Space between the two buttons */
+    justify-content: center;
+}
+
+/* The cool blurry purple/blue glow sitting behind the hero text */
+.hero-glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.1) 40%, rgba(10, 10, 15, 0) 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Center perfectly */
+    z-index: 1;
+    /* Keep it securely behind the text */
+    pointer-events: none;
+    /* Make sure users can click *through* it */
+}
+
+
+/* ==========================================
+   FEATURES SECTION
+   ========================================== */
+.features {
+    padding: 8rem 6%;
+}
+
+/* Creates a smart grid that automatically places boxes side by side on big screens, 
+   and stacks them on top of each other on mobile phones */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Center the grid container */
+}
+
+/* Individual feature boxes */
+.feature-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 2.5rem;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    /* Makes the box look like frosted glass */
+    position: relative;
+    overflow: hidden;
+}
+
+/* A hidden purple glow inside the feature card that appears on hover */
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.1), transparent);
+    opacity: 0;
+    /* Hidden by default */
+    transition: opacity 0.4s ease;
+}
+
+/* When hovering over the feature card */
+.feature-card:hover {
+    transform: translateY(-8px);
+    /* Float up */
+    background: var(--bg-card-hover);
+    /* Lighten background slightly */
+    border-color: rgba(139, 92, 246, 0.4);
+    /* Make border purple */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    /* Add a deep shadow */
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+    /* Reveal the hidden purple glow */
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+    /* Keep it above the purple hover glow */
+}
+
+.feature-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 300;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================
+   MAP SECTION
+   ========================================== */
+.map-section {
+    padding: 6rem 6%;
+    position: relative;
+    /* Give the whole section a very faint purple gradient tint at the bottom */
+    background: linear-gradient(to top, rgba(10, 10, 15, 1), rgba(139, 92, 246, 0.03), rgba(10, 10, 15, 1));
+}
+
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Put text on left (1 fraction), map on right (1.5 fractions of the space) */
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.map-info p {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+}
+
+.map-stats {
+    display: flex;
+    gap: 3rem;
+    /* Space between the two stats */
+}
+
+.stat h4 {
+    font-size: 2.5rem;
+    font-weight: 800;
+
+    /* Make the text color our cool cyan/purple gradient */
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom: 0.2rem;
+}
+
+.stat span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    /* ALL CAPS */
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+/* The actual map box */
+.custom-map {
+    height: 500px;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    /* Heavy shadow to make it pop */
+}
+
+/* Force the map background to match our dark theme while it loads tiles */
+.leaflet-container {
+    background: #0a0a0f !important;
+}
+
+
+/* ==========================================
+   CALL TO ACTION (Bottom sign-up box)
+   ========================================== */
+.cta {
+    padding: 8rem 6%;
+}
+
+.cta-card {
+    max-width: 1000px;
+    margin: 0 auto;
+    /* A bright, colorful gradient background for the box */
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(6, 182, 212, 0.15));
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 5rem 3rem;
+    border-radius: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-card h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.cta-card p {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+    font-size: 1.15rem;
+    font-weight: 300;
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+    padding: 3rem 6%;
+    border-top: 1px solid var(--border-color);
+    /* Faint line separating it from page */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer .logo {
+    font-size: 1.25rem;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--text-primary);
+}
+
+
+/* ==========================================
+   MOBILE & TABLET RESPONSIVENESS
+   Rules that only apply when screen size gets smaller
+   ========================================== */
+
+/* TABLETS (Under 900px wide) */
+@media (max-width: 900px) {
+    .map-container {
+        /* Stack the map info and map vertically instead of side-by-side */
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .map-info {
+        text-align: center;
+    }
+
+    .section-title[style] {
+        text-align: center !important;
+    }
+
+    .map-stats {
+        justify-content: center;
+        /* Center the stats area */
+    }
+}
+
+/* SMARTPHONES (Under 768px wide) */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+        /* Shrink massive title text */
+    }
+
+    /* Hide the normal nav links on mobile (would need a hamburger menu later!) */
+    .nav-links a:not(.btn-primary) {
+        display: none;
+    }
+
+    .nav-links .btn-primary {
+        margin-left: 0;
+    }
+
+    .hero-actions {
+        /* Stack hero buttons vertically */
+        flex-direction: column;
+    }
+
+    .footer {
+        /* Stack footer items vertically */
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .footer-links a {
+        margin: 0 0.75rem;
+        /* Space links out horizontally */
+    }
+}

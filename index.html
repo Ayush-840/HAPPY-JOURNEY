@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HappyJourney | Smart AI Travel & Lifestyle</title>
+
+    <!-- This is a brief description of the site for search engines -->
+    <meta name="description"
+        content="HappyJourney: The all-in-one AI-powered smart travel and lifestyle management platform.">
+
+    <!-- Loading the 'Outfit' font from Google Fonts to make the text look modern -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Loading styles for the interactive world map (Leaflet library) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Linking our custom stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVIGATION BAR (The menu at the top)
+         ========================================== -->
+    <header class="navbar" id="navbar">
+        <!-- The Logo -->
+        <div class="logo">
+            HappyJourney <span class="sparkle">✨</span>
+        </div>
+
+        <!-- The Links -->
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#map-section">Global Reach</a>
+            <a href="#cta" class="btn-primary">Go Pro</a>
+        </nav>
+    </header>
+
+
+    <!-- ==========================================
+         HERO SECTION (The big welcoming area)
+         ========================================== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Unify Your Travel <br>
+                <span class="gradient-text">Lifestyle Ecosystem</span>
+            </h1>
+            <p class="hero-subtitle">
+                The first AI-powered companion that predicts, pivots, and personalizes your entire journey from booking
+                to destination.
+            </p>
+
+            <!-- Call to action buttons in the hero area -->
+            <div class="hero-actions">
+                <a href="#cta" class="btn-primary btn-large">Start for Free</a>
+                <a href="#features" class="btn-secondary btn-large">Discover the Core</a>
+            </div>
+        </div>
+        <!-- A decorative glowing background effect -->
+        <div class="hero-glow"></div>
+    </section>
+
+
+    <!-- ==========================================
+         FEATURES SECTION (Explaining what the app does)
+         ========================================== -->
+    <section class="features" id="features">
+        <h2 class="section-title">Beyond Simple Bookings</h2>
+
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Dynamic AI Itineraries</h3>
+                <p>Auto-generates and seamlessly adapts daily schedules based on weather, local events, and your own
+                    pace.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-icon">🥑</div>
+                <h3>Unified Lifestyle Sync</h3>
+                <p>Partners securely with your health apps to manage dietary restrictions and fitness routines wherever
+                    you go.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-Time Pivot Engine</h3>
+                <p>Automatically rebooks your plans when travel is delayed, adjusting dining and transportation on the
+                    fly.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-card">
+                <div class="feature-icon">📍</div>
+                <h3>Hyper-Local Discovery</h3>
+                <p>Skips the tourist traps to recommend authentic, community-reviewed experiences that match your taste.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         MAP SECTION (Showing the global impact)
+         ========================================== -->
+    <section class="map-section" id="map-section">
+        <div class="map-container">
+
+            <!-- Text area next to the map -->
+            <div class="map-info">
+                <h2 class="section-title" style="text-align: left;">Global Reach,<br>Local Feel</h2>
+                <p>Watch our predictive Pivot Engine in action. Our intelligent map dynamically highlights areas of
+                    interest and optimizes your travel routes.</p>
+
+                <!-- Quick statistics -->
+                <div class="map-stats">
+                    <div class="stat">
+                        <h4>50k+</h4>
+                        <span>Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <h4>$400B</h4>
+                        <span>Market Opportunity</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The actual interactive map goes in this empty div -->
+            <div id="worldMap" class="custom-map"></div>
+
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         CALL TO ACTION SECTION (Getting users to sign up)
+         ========================================== -->
+    <section class="cta" id="cta">
+        <div class="cta-card">
+            <h2>Join the Future of Connected Travel</h2>
+            <p>Ready to experience true travel freedom? Get HappyJourney Pro today and unlock zero-fee currency
+                tracking, 24/7 VIP concierge, and the ultimate power of our AI Pivot Engine.</p>
+            <div class="cta-buttons">
+                <button class="btn-primary btn-large">Subscribe to Pro - $9.99/mo</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         FOOTER (The bottom of the page)
+         ========================================== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo">HappyJourney</div>
+            <p>© 2026 HappyJourney Inc. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Investors</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT SCRIPTS
+         ========================================== -->
+    <!-- Loading Leaflet JS (which powers the interactive map) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Loading our custom script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
